@@ -30,8 +30,9 @@ class BookForm
                     ->columnSpanFull(),
                 FileUpload::make('cover_image_path')
                     ->image()
-                    ->disk('public')
-                    ->directory('assets')
+                    ->disk('s3')
+                    ->directory('2209010271/books')
+                    ->required()
             ]);
     }
 }

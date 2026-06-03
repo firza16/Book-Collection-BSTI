@@ -8,6 +8,8 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Filters\SelectFilter;
+use App\Models\Book;
 
 class BooksTable
 {
@@ -25,7 +27,8 @@ class BooksTable
                     ->searchable(),
                 TextColumn::make('publication_year')
                     ->searchable(),
-                ImageColumn::make('cover_image_path'),
+                ImageColumn::make('cover_image_path')
+                ->label('Cover'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -36,7 +39,14 @@ class BooksTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('category')
+                -> relationship('category', 'name'),
+                SelectFilter::make('publication_year')
+                ->options(
+                    Book::query()
+                        ->pluck('publication_year', 'publication_year')
+                        ->toArray()
+                )
             ])
             ->recordActions([
                 EditAction::make(),

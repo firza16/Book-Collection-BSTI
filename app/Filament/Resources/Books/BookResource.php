@@ -1,9 +1,7 @@
 <?php
 
 namespace App\Filament\Resources\Books;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
+
 
 use App\Filament\Resources\Books\Pages\CreateBook;
 use App\Filament\Resources\Books\Pages\EditBook;
